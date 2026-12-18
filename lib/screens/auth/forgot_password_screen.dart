@@ -18,7 +18,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _formKey   = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   bool _loading = false;
-  bool _sent    = false;   // exibe estado de sucesso inline
+  bool _sent    = false;
 
   @override
   void dispose() { _emailCtrl.dispose(); super.dispose(); }
@@ -74,7 +74,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               children: [
                 const SizedBox(height: 4),
 
-                // Ícone c
                 Image.asset('assets/images/lock.png',
                   height: 110, color: AppColors.vermelho,
                   errorBuilder: (_, __, ___) => const Icon(
@@ -97,7 +96,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     height: 1.55, color: subColor)),
                 const SizedBox(height: 28),
 
-    
                 if (_sent) ...[
                   Container(
                     width: double.infinity,
@@ -132,7 +130,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     onTap: () => Navigator.pop(context)),
                 ]
 
-        
                 else ...[
                   Form(
                     key: _formKey,

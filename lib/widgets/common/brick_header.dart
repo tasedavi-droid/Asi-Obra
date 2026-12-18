@@ -5,7 +5,6 @@ class BrickHeader extends StatelessWidget {
 
   final Widget? topLeft;
 
-
   final Widget? topRight;
 
   const BrickHeader({
@@ -30,7 +29,7 @@ class BrickHeader extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Imagem de tijolos 
+
           Image.asset(
             imagePath,
             fit: BoxFit.cover,

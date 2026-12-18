@@ -13,7 +13,7 @@ class AuthHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Logo
+
         Image.asset(
           'assets/images/logo.png',
           height: 52,

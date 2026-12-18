@@ -6,18 +6,16 @@ class AuthService {
   final _auth      = FirebaseAuth.instance;
   final _firestore = FirebaseFirestore.instance;
 
- 
   CollectionReference get _users => _firestore.collection('usuarios');
 
   User? get currentFirebaseUser => _auth.currentUser;
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
-  
   Future<String> _generateEmployeeCode() async {
     final counterRef = _firestore.collection('config').doc('employeeCounter');
-  
+
     late String code;
-  
+
     await _firestore.runTransaction((tx) async {
       final snap = await tx.get(counterRef);
       int ultimo = 0;
@@ -28,7 +26,7 @@ class AuthService {
       tx.set(counterRef, {'ultimoCodigo': proximo}, SetOptions(merge: true));
       code = 'AO${proximo.toString().padLeft(4, '0')}';
     });
-  
+
     return code;
   }
 
@@ -53,15 +51,15 @@ class AuthService {
         email: email, password: password);
     final uid  = cred.user!.uid;
     final code = await _generateEmployeeCode();
-   
+
     final now  = DateTime.now();
-   
+
     final user = UserModel(
       id: uid, name: name, email: email,
       role: UserRole.leitor, employeeCode: code,
       isActive: true, createdAt: now,
     );
-  
+
     await _users.doc(uid).set(user.toMap());
     return user;
   }
@@ -76,10 +74,8 @@ class AuthService {
     return user;
   }
 
-  
   Future<void> logout() => _auth.signOut();
 
-  
   Future<UserModel> getUser() async {
     final uid = _auth.currentUser?.uid;
     if (uid == null) throw Exception('Não autenticado');
@@ -88,7 +84,6 @@ class AuthService {
     return UserModel.fromFirestore(doc);
   }
 
- 
   Future<void> sendPasswordReset(String email) async {
     final exists = await emailExists(email);
     if (!exists) throw Exception('email-not-found');
@@ -100,15 +95,12 @@ class AuthService {
     return snap.docs.map(UserModel.fromFirestore).toList();
   }
 
- 
   Future<void> updateRole(String userId, UserRole role) =>
       _users.doc(userId).update({'role': role.firestoreValue});
 
- 
   Future<void> setActive(String userId, bool active) =>
       _users.doc(userId).update({'isActive': active});
 
- 
   Future<void> updateName(String userId, String name) =>
       _users.doc(userId).update({'name': name});
 }

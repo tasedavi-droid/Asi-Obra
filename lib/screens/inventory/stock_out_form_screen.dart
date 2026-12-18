@@ -95,7 +95,6 @@ class _State extends State<StockOutFormScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // Card produto
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(14),

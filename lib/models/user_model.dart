@@ -11,7 +11,6 @@ extension UserRoleX on UserRole {
     }
   }
 
-  //
   String get firestoreValue {
     switch (this) {
       case UserRole.leitor:        return 'LEITOR';
@@ -77,7 +76,7 @@ class UserModel {
     return {
       'name':            name,
       'email':           email,
-      'role':            role.firestoreValue, 
+      'role':            role.firestoreValue,
       'employeeCode':    employeeCode,
       'isActive':        isActive,
       'passwordChanged': pc != null ? Timestamp.fromDate(pc) : null,

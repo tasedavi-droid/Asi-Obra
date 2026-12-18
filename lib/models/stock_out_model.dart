@@ -2,12 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class StockOutModel {
   final String  id;
-  final String  inventoryItemId;   
-  final String? inventoryItemName; 
-  final String? batchNumber;       
+  final String  inventoryItemId;
+  final String? inventoryItemName;
+  final String? batchNumber;
   final int     quantity;
-  final String  userId;            
-  final String? userName;          
+  final String  userId;
+  final String? userName;
   final DateTime date;
   final String  reason;
 

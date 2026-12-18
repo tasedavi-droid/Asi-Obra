@@ -58,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Logo
+
                 Container(
                   width: 88, height: 88,
                   decoration: BoxDecoration(

@@ -1,0 +1,8 @@
+# Pastas geradas pelo Flutter para cada plataforma não contam nas linguagens do GitHub
+android/** linguist-vendored
+ios/** linguist-vendored
+linux/** linguist-vendored
+macos/** linguist-vendored
+windows/** linguist-vendored
+web/** linguist-vendored
+android_old/** linguist-vendored

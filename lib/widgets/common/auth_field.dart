@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 
-
 class AuthField extends StatefulWidget {
   final String hint;
   final TextEditingController controller;
@@ -56,12 +55,12 @@ class _AuthFieldState extends State<AuthField> {
         borderRadius: BorderRadius.circular(10),
         boxShadow: _focused
             ? [
-                // Glow principal
+
                 BoxShadow(
                   color:        widget.glowColor.withOpacity(0.55),
                   blurRadius:   24,
                   spreadRadius: 2),
-                // Halo secundário mais suave
+
                 BoxShadow(
                   color:        widget.glowColor.withOpacity(0.20),
                   blurRadius:   48,

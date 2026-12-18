@@ -77,9 +77,9 @@ class _ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardColor = isDark ? AppColors.darkCard : Colors.white;
     final border    = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    // Nome: cor de título (branco/darkTitle)
+
     final nameColor = isDark ? Colors.white : AppColors.lightTextTitle;
-    // Descrição + Editado/Cadastrado/Por: cinza em ambos modos
+
     final metaColor = isDark ? AppColors.darkTextBody : AppColors.lightTextBody;
     final tagBg     = isDark ? const Color(0xFF253038) : const Color(0xFFF0EDE6);
     final tagBorder = isDark ? const Color(0xFF334450) : const Color(0xFFD8D3CB);
@@ -94,7 +94,7 @@ class _ProductCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              // Nome: cor título
+
               Text('Nome: ${product.name}', style: GoogleFonts.publicSans(
                 fontSize: 14, fontWeight: FontWeight.w600, color: nameColor)),
               const SizedBox(height: 6),
@@ -106,14 +106,14 @@ class _ProductCard extends StatelessWidget {
               ]),
               if (product.description?.isNotEmpty == true) ...[
                 const SizedBox(height: 6),
-                // Descrição: CINZA em ambos os modos
+
                 Text('Descrição: ${product.description}',
                   maxLines: 2, overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.publicSans(
                     fontSize: 12, fontWeight: FontWeight.w400, color: metaColor)),
               ],
               const SizedBox(height: 8),
-              // Editado/Cadastrado: mesma cor do nome (título)
+
               Text('Editado: ${DateFormatter.date(product.updatedAt)}   '
                    'Cadastrado: ${DateFormatter.date(product.createdAt)}',
                 style: GoogleFonts.publicSans(fontSize: 10, color: nameColor)),

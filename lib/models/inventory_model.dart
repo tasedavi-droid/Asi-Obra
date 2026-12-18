@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class InventoryModel {
   final String    id;
-  final String    productId;       
-  final String?   productName;     
+  final String    productId;
+  final String?   productName;
   final String    batchNumber;
   final int       initialQuantity;
   final int       currentQuantity;
@@ -26,7 +26,6 @@ class InventoryModel {
     required this.createdAt,
     required this.updatedAt,
   });
-
 
   bool get isEmpty     => currentQuantity <= 0;
   bool get isLow       => !isEmpty && currentQuantity <= (initialQuantity * 0.2).ceil();

@@ -6,8 +6,8 @@ class ProductModel {
   final String  type;
   final String  brand;
   final String? description;
-  final String  lastEditedBy;      
-  final String? lastEditedByName;  
+  final String  lastEditedBy;
+  final String? lastEditedByName;
   final DateTime createdAt;
   final DateTime updatedAt;
 

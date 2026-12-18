@@ -79,7 +79,7 @@ class AuthProvider extends ChangeNotifier {
   Future<String?> sendPasswordReset(String email) async {
     try {
       await _svc.sendPasswordReset(email);
-      return null; // sucesso
+      return null;
     } on Exception catch (e) {
       return _mapError(e.toString());
     }
